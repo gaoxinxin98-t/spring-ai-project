@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: spring-qianfan-demo
+  ai:
+    openai:
+      api-key: ${QIANFAN_API_KEY}
+      base-url: https://qianfan.baidubce.com
+      chat:
+        completions-path: /v2/chat/completions
+        options:
+          # Use a Qianfan chat model id, not the console display name.
+          model: ${QIANFAN_CHAT_MODEL:ernie-4.5-turbo-128k}
+      image:
+        # ERNIE-Image-Turbo uses a dedicated Qianfan endpoint instead of the default OpenAI path.
+        images-path: /v2/ernie-image/images/generations
+        options:
+          model: ${QIANFAN_IMAGE_MODEL:ernie-image-turbo}
