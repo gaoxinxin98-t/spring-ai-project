@@ -3,7 +3,7 @@ spring:
     name: spring-alibaba-demo
   ai:
     dashscope:
-      api-key: ${DASHSCOPE_API_KEY}
+      api-key: sk-d7abb2cb0afe494aacac76c9943ea49e
 #      image:
 #        options:
 #          model: qwen-image-2.0-pro

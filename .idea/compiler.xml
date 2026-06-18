@@ -7,14 +7,16 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="spring-qianfan-demo" />
         <module name="spring-image-demo" />
+        <module name="spring-ai-demo" />
+        <module name="spring-qianfan-demo" />
         <module name="spring-alibaba-demo" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="spring-ai-demo" options="-parameters" />
       <module name="spring-ai-project" options="" />
       <module name="spring-alibaba-demo" options="-parameters" />
       <module name="spring-image-demo" options="-parameters" />
