@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: mcp-client-demo
+  ai:
+    dashscope:
+      api-key: sk-d7abb2cb0afe494aacac76c9943ea49e
+    mcp:
+      client:
+        request-timeout: 60000
+        stdio:
+          servers-configuration: classpath:/mcp/mcp-servers-config.json
+
+logging:
+  level:
+    io:
+      modelcontextprotocol:
+        client: DEBUG
+        spec: DEBUG
