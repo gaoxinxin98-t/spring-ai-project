@@ -1,0 +1,15 @@
+logs
+.txlcn
+.idea
+*.iml
+
+*.DS_Store
+*.class
+
+**/target
+
+.settings
+.project
+.classpath
+.factorypath
+.temp
