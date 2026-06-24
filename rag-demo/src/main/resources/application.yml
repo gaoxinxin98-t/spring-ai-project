@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: rag-demo
+  ai:
+    dashscope:
+      api-key: sk-d7abb2cb0afe494aacac76c9943ea49e
+      embedding:
+        options:
+          model: text-embedding-v4
+          dimensions: 2048
