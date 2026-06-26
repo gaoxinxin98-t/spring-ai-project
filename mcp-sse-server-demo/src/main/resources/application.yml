@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8081
 
 spring:
   ai:
@@ -7,12 +7,3 @@ spring:
       server:
         name: user-info
         version: 0.0.1
-  main:
-    web-application-type: none
-    banner-mode: off
-logging:
-  level:
-    io:
-      modelcontextprotocol:
-        client: DEBUG
-        spec: DEBUG
