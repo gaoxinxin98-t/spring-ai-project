@@ -2,14 +2,22 @@ package com.lcy.ai;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.reader.ExtractedTextFormatter;
 import org.springframework.ai.reader.JsonReader;
 import org.springframework.ai.reader.TextReader;
 import org.springframework.ai.reader.jsoup.JsoupDocumentReader;
 import org.springframework.ai.reader.jsoup.config.JsoupDocumentReaderConfig;
+import org.springframework.ai.reader.markdown.MarkdownDocumentReader;
+import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfig;
+import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
+
+import org.springframework.ai.reader.pdf.ParagraphPdfDocumentReader;
+import org.springframework.ai.reader.tika.TikaDocumentReader;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.Resource;
 
+import java.awt.*;
 import java.util.List;
 
 @SpringBootTest
@@ -25,6 +33,7 @@ public class ReaderTest {
             System.out.println(document.getText());
         }
     }
+
     @Test
     public void testJsonReader2(@Value("classpath:/file/webArray.json")Resource resource){
         JsonReader jsonReader = new JsonReader(resource,"Trek");
@@ -76,4 +85,98 @@ public class ReaderTest {
             System.out.println(document.getMetadata());
         }
     }
+
+    @Test
+    void testMackDownReader(@Value("classpath:/file/code.md") Resource resource) {
+        MarkdownDocumentReaderConfig config = MarkdownDocumentReaderConfig.builder()
+                .withHorizontalRuleCreateDocument(true)
+                .withIncludeCodeBlock(false)
+                .withIncludeBlockquote(false)
+                .withAdditionalMetadata("filename", "code.md")
+                .build();
+
+        MarkdownDocumentReader reader = new MarkdownDocumentReader(resource, config);
+        List<Document> documents = reader.get();
+        System.out.printf("document size: %d \n", documents.size());
+        for (Document document : documents) {
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+        }
+    }
+
+    @Test
+    void testPdfReader() {
+//        PagePdfDocumentReader pdfReader = new PagePdfDocumentReader("classpath:/file/sample1.pdf",
+//                PdfDocumentReaderConfig.builder()
+//                        .withPageTopMargin(0)
+//                        .withPageExtractedTextFormatter(ExtractedTextFormatter.builder()
+//                                .withNumberOfTopTextLinesToDelete(0)
+//                                .build())
+//                        .withPagesPerDocument(1)
+//                        .build());
+
+        PagePdfDocumentReader pdfReader = new PagePdfDocumentReader("classpath:/file/sample-page.pdf");
+
+        List<Document> documents = pdfReader.get();//.read();
+        System.out.printf("document size: %d \n", documents.size());
+        for (Document document: documents){
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+        }
+
+    }
+    @Test
+    void testPdfReader2() {
+//        ParagraphPdfDocumentReader pdfReader = new ParagraphPdfDocumentReader("classpath:/file/sample1.pdf",
+//                PdfDocumentReaderConfig.builder()
+//                        .withPageTopMargin(0)
+//                        .withPageExtractedTextFormatter(ExtractedTextFormatter.builder()
+//                                .withNumberOfTopTextLinesToDelete(0)
+//                                .build())
+//                        .withPagesPerDocument(1)
+//                        .build());
+
+        ParagraphPdfDocumentReader pdfReader = new ParagraphPdfDocumentReader("classpath:/file/sample-paragraph.pdf");
+
+        List<Document> documents = pdfReader.get();//.read();
+        System.out.printf("document size: %d \n", documents.size());
+        for (Document document: documents){
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+        }
+
+    }
+
+    @Test
+    void testTikaReader(@Value("classpath:/file/tika.docx") Resource resource){
+        TikaDocumentReader reader = new TikaDocumentReader(resource);
+        List<Document> documents = reader.get();
+        System.out.printf("document size: %d \n", documents.size());
+        for (Document document: documents){
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+        }
+    }
+    @Test
+    void testTikaReader2(@Value("classpath:/file/sample-page.pdf") Resource resource){
+        TikaDocumentReader reader = new TikaDocumentReader(resource);
+        List<Document> documents = reader.get();
+        System.out.printf("document size: %d \n", documents.size());
+        for (Document document: documents){
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+        }
+    }
+    @Test
+    void testTikaReader3(@Value("classpath:/file/ppt-sample.pptx") Resource resource){
+        TikaDocumentReader reader = new TikaDocumentReader(resource);
+        List<Document> documents = reader.get();
+        System.out.printf("document size: %d \n", documents.size());
+        for (Document document: documents){
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+        }
+    }
+
+
 }

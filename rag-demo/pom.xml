@@ -36,13 +36,10 @@
             <groupId>com.alibaba.cloud.ai</groupId>
             <artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-advisors-vector-store</artifactId>
         </dependency>
-
-
         <!--  HTML阅读器      -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
@@ -67,7 +64,15 @@
             <groupId>com.alibaba.cloud.ai</groupId>
             <artifactId>spring-ai-alibaba-starter-document-reader-mysql</artifactId>
         </dependency>
+        <!--        &lt;!&ndash;redis vector store&ndash;&gt;-->
+        <!--        <dependency>-->
+        <!--            <groupId>org.springframework.ai</groupId>-->
+        <!--            <artifactId>spring-ai-starter-vector-store-redis</artifactId>-->
+        <!--        </dependency>-->
+
+
     </dependencies>
+
 
 
     <dependencyManagement>
