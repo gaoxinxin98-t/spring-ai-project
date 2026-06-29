@@ -23,7 +23,7 @@ import java.util.List;
 public class VectorStoreTest {
 //    private SimpleVectorStore simpleVectorStore;
 
-    @Autowired
+    @Autowired 
     DashScopeEmbeddingModel dashScopeEmbeddingModel;
 
     @Autowired
