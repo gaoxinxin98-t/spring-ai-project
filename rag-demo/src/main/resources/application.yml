@@ -8,3 +8,16 @@ spring:
         options:
           model: text-embedding-v4
           dimensions: 2048
+
+    vectorstore:
+#      redis:
+#        initialize-schema: true    # 是否自动创建索引结构
+#        index-name: spring-ai-index   # 向量索引名称
+#        prefix: "embedding:"     # Redis Key 前缀
+      pinecone:
+        api-key: pcsk_6nujYn_AAt1Yea7JH6Gbsz4v8mG1zsJN5v1iRsRjn4eSEhZCAz537FGKFv6n9SBQmyWKfY
+        index-name: ttt
+
+  data:
+    redis:
+      url: redis://182.92.63.110:6379

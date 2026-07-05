@@ -64,12 +64,17 @@
             <groupId>com.alibaba.cloud.ai</groupId>
             <artifactId>spring-ai-alibaba-starter-document-reader-mysql</artifactId>
         </dependency>
-        <!--        &lt;!&ndash;redis vector store&ndash;&gt;-->
-        <!--        <dependency>-->
-        <!--            <groupId>org.springframework.ai</groupId>-->
-        <!--            <artifactId>spring-ai-starter-vector-store-redis</artifactId>-->
-        <!--        </dependency>-->
+<!--                &lt;!&ndash;redis vector store&ndash;&gt;-->
+<!--                <dependency>-->
+<!--                    <groupId>org.springframework.ai</groupId>-->
+<!--                    <artifactId>spring-ai-starter-vector-store-redis</artifactId>-->
+<!--                </dependency>-->
 
+        <!--   pinecone     -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-pinecone</artifactId>
+        </dependency>
 
     </dependencies>
 
